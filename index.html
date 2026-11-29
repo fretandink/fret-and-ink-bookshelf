@@ -127,6 +127,20 @@
   .hotzone.pill-in:hover .pill,
   .hotzone.pill-in .hotspot:focus-visible .pill,
   .hotzone.pill-in .hotspot:active .pill { transform: translateY(0); }
+  /* ---- Songwriting Workshops: tap the books to explode out 6 workshop dots. ---- */
+  .workshop-dot {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+    z-index: 3;
+  }
+  .shelf.workshops-open .workshop-dot {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .shelf.workshops-open #workshopToggle .hotspot { box-shadow: 0 0 0 3px #FF0175, 0 0 22px 6px rgba(255,1,117,.6); }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,7 +184,14 @@
   <!-- Nightstand: record player (Afterparty Anthems playlist) -->
   <div class="hotzone" style="left:51%;top:43%;width:12%;height:12%;--zw:12"><button type="button" class="hotspot" aria-label="Afterparty Anthems" data-modal="anthems"><span class="pill">Afterparty Anthems</span></button></div>
   <!-- Floor: stack of music books (Songwriting Workshops) -->
-  <div class="hotzone" style="left:21%;top:85%;width:14%;height:18%;--zw:14"><button type="button" class="hotspot" aria-label="Songwriting Workshops" data-modal="songwriting"><span class="pill">Songwriting Workshops</span></button></div>
+  <div class="hotzone" id="workshopToggle" style="left:21%;top:85%;width:14%;height:18%;--zw:14"><button type="button" class="hotspot" aria-label="Songwriting Workshops" aria-expanded="false"><span class="pill">Songwriting Workshops</span></button></div>
+  <!-- Songwriting Workshops: tap the books to explode out 6 workshop dots. -->
+  <div class="hotzone workshop-dot" style="left:32%;top:75%;width:7%;height:4%;--zw:7;transition-delay:.05s"><a class="hotspot" href="https://www.andreastolpe.com/becoming-a-songwriter" target="_blank" rel="noopener sponsored" aria-label="Andrea Stolpe — Becoming a Songwriter"><span class="pill">Andrea Stolpe</span></a></div>
+  <div class="hotzone workshop-dot" style="left:37%;top:79%;width:7%;height:4%;--zw:7;transition-delay:.1s"><a class="hotspot" href="https://www.carnegiehall.org/Education/For-Young-Musicians/Songwriting-Workshop" target="_blank" rel="noopener sponsored" aria-label="Carnegie Hall — Songwriting Workshop"><span class="pill">Carnegie Hall</span></a></div>
+  <div class="hotzone workshop-dot" style="left:39%;top:86%;width:7%;height:4%;--zw:7;transition-delay:.15s"><a class="hotspot" href="https://www.iheartsongwritingclub.com/online-songwriting-workshop/" target="_blank" rel="noopener sponsored" aria-label="I Heart Songwriting Club — Online Songwriting Workshop"><span class="pill">I Heart Songwriting Club</span></a></div>
+  <div class="hotzone workshop-dot" style="left:34%;top:92%;width:7%;height:4%;--zw:7;transition-delay:.2s"><a class="hotspot" href="https://online.berklee.edu/free-music-course-resources" target="_blank" rel="noopener sponsored" aria-label="Berklee Online — Free Music Course Resources"><span class="pill">Berklee Online</span></a></div>
+  <div class="hotzone workshop-dot" style="left:30%;top:95%;width:7%;height:4%;--zw:7;transition-delay:.25s"><a class="hotspot" href="https://goldenlotusstudio.com/you-can-write-a-song-mini-course/" target="_blank" rel="noopener sponsored" aria-label="Golden Lotus Studio — You Can Write a Song"><span class="pill">Golden Lotus Studio</span></a></div>
+  <div class="hotzone workshop-dot" style="left:12%;top:90%;width:7%;height:4%;--zw:7;transition-delay:.3s"><a class="hotspot" href="https://zoundroom.com/en/blog/free-songwriting-course" target="_blank" rel="noopener sponsored" aria-label="Zoundroom — Free Songwriting Course"><span class="pill">Zoundroom</span></a></div>
 </div>
 
 <!-- Shared game popup: whichever game was tapped mounts here, in-page. -->
@@ -2292,21 +2313,7 @@
   </div>
 </template>
 
-<!-- Songwriting Workshops: links from the stack of music books on the floor. -->
-<template id="tpl-songwriting">
-  <div class="game-root" style="background:#000; color:#fff; font-family:'DM Sans', system-ui, sans-serif; padding:28px 28px 36px; box-sizing:border-box;">
-    <h2 style="font-family:'Archivo Black', sans-serif; color:#FF0175; font-size:28px; margin:0 0 10px; line-height:1.15;">Songwriting Workshops</h2>
-    <p style="font-size:16px; line-height:1.55; color:#fff; margin:0 0 18px; max-width:720px;">Free workshops and courses to help you write your next song.</p>
-    <ul style="list-style:none; margin:0; padding:0; display:grid; gap:14px; max-width:720px;">
-      <li><a href="https://www.andreastolpe.com/becoming-a-songwriter" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Andrea Stolpe &mdash; Becoming a Songwriter</a></li>
-      <li><a href="https://www.carnegiehall.org/Education/For-Young-Musicians/Songwriting-Workshop" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Carnegie Hall &mdash; Songwriting Workshop</a></li>
-      <li><a href="https://www.iheartsongwritingclub.com/online-songwriting-workshop/" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">I Heart Songwriting Club &mdash; Online Songwriting Workshop</a></li>
-      <li><a href="https://online.berklee.edu/free-music-course-resources" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Berklee Online &mdash; Free Music Course Resources</a></li>
-      <li><a href="https://goldenlotusstudio.com/you-can-write-a-song-mini-course/" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Golden Lotus Studio &mdash; You Can Write a Song (Mini-Course)</a></li>
-      <li><a href="https://zoundroom.com/en/blog/free-songwriting-course" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Zoundroom &mdash; Free Songwriting Course</a></li>
-    </ul>
-  </div>
-</template>
+<!-- Songwriting Workshops now live as 6 exploding dots from the books (see #workshopToggle) — the list modal was removed. -->
 
 <script>
 window.__games = window.__games || {};
@@ -7808,6 +7815,16 @@ window.__games["scramble"] = function (document, window) {
   var closers = modal.querySelectorAll('[data-close]');
   for (var c = 0; c < closers.length; c++) {
     closers[c].addEventListener('click', closeGame);
+  }
+  // Songwriting Workshops: tap the books to explode out the 6 workshop dots.
+  var workshopToggle = document.getElementById('workshopToggle');
+  var shelf = document.querySelector('.shelf');
+  if (workshopToggle && shelf) {
+    workshopToggle.addEventListener('click', function () {
+      var open = shelf.classList.toggle('workshops-open');
+      var btn = workshopToggle.querySelector('.hotspot');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeGame();
