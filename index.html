@@ -87,6 +87,19 @@
     transform: translate(-50%, -50%) scale(1.25);
     box-shadow: 0 0 0 3px #FF0175, 0 0 22px 6px rgba(255,1,117,.6);
   }
+  /* ---- Twinkling string lights: soft glow dots over the bulbs in the image. ---- */
+  .twinkle {
+    position: absolute;
+    width: 2.2%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,244,200,1) 0%, rgba(255,205,120,.9) 35%, rgba(255,180,80,0) 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
   /* ---- Game modals: ALWAYS start hidden. Shown only by openModal(). ---- */
   .modal { position: fixed; inset: 0; z-index: 100; display: none; }
   .modal.open { display: block; }
@@ -122,6 +135,25 @@
 <body>
 <div class="shelf">
   <img src="punk-bedroom-room.png" alt="Fret and Ink Bonus Content punk bedroom: bed, record player, desk with coloring book and puzzles, shelf of game boxes, and a battle vest on a chair">
+  <!-- Twinkling string lights (glow dots over the bulbs in the image). -->
+  <span class="twinkle" style="left:12.0%;top:5.1%;animation-delay:0s"></span>
+  <span class="twinkle" style="left:24.3%;top:5.4%;animation-delay:.4s"></span>
+  <span class="twinkle" style="left:25.1%;top:3.5%;animation-delay:.9s"></span>
+  <span class="twinkle" style="left:30.3%;top:4.8%;animation-delay:1.3s"></span>
+  <span class="twinkle" style="left:34.2%;top:5.9%;animation-delay:.2s"></span>
+  <span class="twinkle" style="left:38.1%;top:3.8%;animation-delay:1.7s"></span>
+  <span class="twinkle" style="left:40.2%;top:4.3%;animation-delay:.6s"></span>
+  <span class="twinkle" style="left:43.5%;top:7.5%;animation-delay:2.1s"></span>
+  <span class="twinkle" style="left:48.1%;top:8.6%;animation-delay:1.0s"></span>
+  <span class="twinkle" style="left:52.8%;top:7.6%;animation-delay:.3s"></span>
+  <span class="twinkle" style="left:56.8%;top:4.4%;animation-delay:1.5s"></span>
+  <span class="twinkle" style="left:63.1%;top:6.8%;animation-delay:.8s"></span>
+  <span class="twinkle" style="left:68.8%;top:7.0%;animation-delay:2.2s"></span>
+  <span class="twinkle" style="left:73.9%;top:3.6%;animation-delay:1.1s"></span>
+  <span class="twinkle" style="left:78.5%;top:4.9%;animation-delay:.5s"></span>
+  <span class="twinkle" style="left:84.1%;top:7.4%;animation-delay:1.9s"></span>
+  <span class="twinkle" style="left:90.1%;top:7.5%;animation-delay:.1s"></span>
+  <span class="twinkle" style="left:95.9%;top:5.2%;animation-delay:1.4s"></span>
   <!-- Shelf: game boxes (top row) -->
   <div class="hotzone" style="left:70%;top:14%;width:11%;height:6%;--zw:11"><button type="button" class="hotspot" aria-label="Music Crosswords" data-modal="crossword"><span class="pill">Music Crosswords</span></button></div>
   <div class="hotzone" style="left:82%;top:14%;width:11%;height:6%;--zw:11"><button type="button" class="hotspot" aria-label="Music Word Search" data-modal="wordsearch"><span class="pill">Music Word Search</span></button></div>
@@ -135,6 +167,10 @@
   <div class="hotzone" style="left:70%;top:53%;width:12%;height:7%;--zw:12"><button type="button" class="hotspot" aria-label="Jigsaw" data-modal="jigsaw"><span class="pill">Jigsaw</span></button></div>
   <!-- Chair: battle vest -->
   <div class="hotzone" style="left:84%;top:60%;width:11%;height:14%;--zw:11"><button type="button" class="hotspot" aria-label="Build a Battle Vest" data-modal="battlevest"><span class="pill">Build a Battle Vest</span></button></div>
+  <!-- Nightstand: record player (Afterparty Anthems playlist) -->
+  <div class="hotzone" style="left:51%;top:43%;width:12%;height:12%;--zw:12"><button type="button" class="hotspot" aria-label="Afterparty Anthems" data-modal="anthems"><span class="pill">Afterparty Anthems</span></button></div>
+  <!-- Floor: stack of music books (Songwriting Workshops) -->
+  <div class="hotzone" style="left:21%;top:85%;width:14%;height:18%;--zw:14"><button type="button" class="hotspot" aria-label="Songwriting Workshops" data-modal="songwriting"><span class="pill">Songwriting Workshops</span></button></div>
 </div>
 
 <!-- Shared game popup: whichever game was tapped mounts here, in-page. -->
@@ -2241,6 +2277,34 @@
     <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:960px; background:#000;">
       <iframe src="https://www.youtube.com/embed/tlBAQhmxOis" title="Build a Battle Vest tutorial" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
+  </div>
+</template>
+
+<!-- Afterparty Anthems: YouTube music-video playlist, embedded in the shared modal. -->
+<template id="tpl-anthems">
+  <div class="game-root" style="background:#000; color:#fff; font-family:'DM Sans', system-ui, sans-serif; padding:28px 28px 36px; box-sizing:border-box;">
+    <h2 style="font-family:'Archivo Black', sans-serif; color:#FF0175; font-size:28px; margin:0 0 10px; line-height:1.15;">Afterparty Anthems</h2>
+    <p style="font-size:16px; line-height:1.55; color:#fff; margin:0 0 18px; max-width:720px;">Our favorite music videos on replay.</p>
+    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:960px; background:#000;">
+      <iframe src="https://www.youtube.com/embed/videoseries?list=PLdS-4Yi309jI" title="Afterparty Anthems playlist" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p style="font-size:14px; line-height:1.5; margin:18px 0 0;"><a href="https://youtube.com/playlist?list=PLdS-4Yi309jI" target="_blank" rel="noopener" style="color:#FF0175;">Open the playlist on YouTube</a></p>
+  </div>
+</template>
+
+<!-- Songwriting Workshops: links from the stack of music books on the floor. -->
+<template id="tpl-songwriting">
+  <div class="game-root" style="background:#000; color:#fff; font-family:'DM Sans', system-ui, sans-serif; padding:28px 28px 36px; box-sizing:border-box;">
+    <h2 style="font-family:'Archivo Black', sans-serif; color:#FF0175; font-size:28px; margin:0 0 10px; line-height:1.15;">Songwriting Workshops</h2>
+    <p style="font-size:16px; line-height:1.55; color:#fff; margin:0 0 18px; max-width:720px;">Free workshops and courses to help you write your next song.</p>
+    <ul style="list-style:none; margin:0; padding:0; display:grid; gap:14px; max-width:720px;">
+      <li><a href="https://www.andreastolpe.com/becoming-a-songwriter" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Andrea Stolpe &mdash; Becoming a Songwriter</a></li>
+      <li><a href="https://www.carnegiehall.org/Education/For-Young-Musicians/Songwriting-Workshop" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Carnegie Hall &mdash; Songwriting Workshop</a></li>
+      <li><a href="https://www.iheartsongwritingclub.com/online-songwriting-workshop/" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">I Heart Songwriting Club &mdash; Online Songwriting Workshop</a></li>
+      <li><a href="https://online.berklee.edu/free-music-course-resources" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Berklee Online &mdash; Free Music Course Resources</a></li>
+      <li><a href="https://goldenlotusstudio.com/you-can-write-a-song-mini-course/" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Golden Lotus Studio &mdash; You Can Write a Song (Mini-Course)</a></li>
+      <li><a href="https://zoundroom.com/en/blog/free-songwriting-course" target="_blank" rel="noopener" style="color:#FF0175; font-size:17px; font-weight:700;">Zoundroom &mdash; Free Songwriting Course</a></li>
+    </ul>
   </div>
 </template>
 
