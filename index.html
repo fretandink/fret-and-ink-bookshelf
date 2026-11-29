@@ -141,7 +141,7 @@
     pointer-events: auto;
   }
   .shelf.workshops-open #workshopToggle .hotspot { box-shadow: 0 0 0 3px #FF0175, 0 0 22px 6px rgba(255,1,117,.6); }
-  /* ---- Sleepytime screensaver: tap the bed for ballads under the stars. ---- */
+  /* ---- Sleepytime screensaver: tap the bed for a solid starry screen. ---- */
   #sleepytimeOverlay {
     position: fixed; inset: 0; z-index: 200; display: none;
     background: linear-gradient(180deg, #04040f 0%, #0a0e28 45%, #141233 75%, #0b0a24 100%);
@@ -188,21 +188,7 @@
     font-size: clamp(30px, 6vw, 54px); color: #f2efff; margin: 0 0 8px;
     text-shadow: 0 0 24px rgba(180, 170, 255, .45);
   }
-  .sleepy-sub { font-size: clamp(14px, 2vw, 18px); color: #b9b3e6; margin: 0 0 26px; font-weight: 400; }
-  .sleepy-player {
-    position: relative; width: 100%; max-width: 860px; aspect-ratio: 16 / 9;
-    border-radius: 14px; overflow: hidden; background: #000;
-    border: 1px solid rgba(255,255,255,.14);
-    box-shadow: 0 0 60px rgba(120, 110, 255, .18);
-  }
-  .sleepy-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .sleepy-tracklist {
-    margin: 22px 0 0; padding: 0; list-style: none;
-    font-size: 13px; line-height: 1.9; color: #8f88c4;
-  }
-  .sleepy-tracklist b { color: #c9c3f2; font-weight: 600; }
-  .sleepy-note { margin: 16px 0 0; font-size: 12px; color: #6f689e; }
-  .sleepy-note a { color: #FF0175; }
+  .sleepy-sub { font-size: clamp(14px, 2vw, 18px); color: #b9b3e6; margin: 0; font-weight: 400; }
   @media (max-width: 640px) {
     .sleepy-moon { width: 56px; height: 56px; top: 9%; right: 7%; }
   }
@@ -270,8 +256,8 @@
   </div>
 </div>
 
-<!-- Sleepytime screensaver: tap the bed for ballads under the stars. -->
-<div id="sleepytimeOverlay" role="dialog" aria-modal="true" aria-label="Sleepytime Ballads" style="display:none">
+<!-- Sleepytime screensaver: tap the bed for a solid starry screen. -->
+<div id="sleepytimeOverlay" role="dialog" aria-modal="true" aria-label="Sleepytime" style="display:none">
   <div class="sleepy-sky" aria-hidden="true">
     <div class="sleepy-moon"></div>
     <div class="sleepy-stars" id="sleepyStars"></div>
@@ -283,19 +269,6 @@
     <button type="button" class="sleepy-close" id="sleepytimeClose" aria-label="Close sleepytime">&#10005;</button>
     <h2 class="sleepy-title">Sleepytime</h2>
     <p class="sleepy-sub">Ballads for winding down &mdash; goodnight.</p>
-    <div class="sleepy-player"><iframe id="sleepytimeFrame" title="Sleepytime Ballads playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    <ul class="sleepy-tracklist">
-      <li><b>Lord Huron</b> &mdash; The Night We Met</li>
-      <li><b>Bon Iver</b> &mdash; Skinny Love</li>
-      <li><b>Fleetwood Mac</b> &mdash; Landslide</li>
-      <li><b>Tracy Chapman</b> &mdash; Fast Car</li>
-      <li><b>Jeff Buckley</b> &mdash; Hallelujah</li>
-      <li><b>Kodaline</b> &mdash; All I Want</li>
-      <li><b>Adele</b> &mdash; Someone Like You</li>
-      <li><b>Coldplay</b> &mdash; Fix You</li>
-      <li><b>Nessa Barrett</b> &mdash; die first</li>
-    </ul>
-    <p class="sleepy-note" id="sleepytimePlaylistLink" style="display:none"><a href="#" target="_blank" rel="noopener">Open the Sleepytime Ballads playlist on YouTube</a></p>
   </div>
 </div>
 
@@ -7922,26 +7895,10 @@ window.__games["scramble"] = function (document, window) {
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
-  // Sleepytime screensaver: tap the bed for ballads under the stars.
-  // HOW TO ADD THE REAL PLAYLIST: create an Unlisted YouTube playlist called
-  // "Sleepytime Ballads" on the @fretandink channel, add the 9 songs below,
-  // then paste its ID into SLEEPYTIME_PLAYLIST_ID. The player will switch
-  // from the video list to the playlist automatically, and the "Open the
-  // playlist on YouTube" link will appear.
-  var SLEEPYTIME_PLAYLIST_ID = '';
-  var SLEEPYTIME_VIDEOS = [
-    'wGF7PswOENQ', // Lord Huron — The Night We Met
-    'Dz5s5C6sAt0', // Bon Iver — Skinny Love
-    'WM7-PYtXtJM', // Fleetwood Mac — Landslide
-    'AIOAlaACuv4', // Tracy Chapman — Fast Car
-    'y8AWFf7EAc4', // Jeff Buckley — Hallelujah
-    'mtf7hC17IBM', // Kodaline — All I Want
-    'hLQl3WQQoQ0', // Adele — Someone Like You
-    'k4V3Mo61fJM', // Coldplay — Fix You
-    'Bgm2naUtoJo'  // Nessa Barrett — die first
-  ];
+  // Sleepytime screensaver: tap the bed for a solid starry screen.
+  // No audio, no player, no video — just the night sky. Stefanie casts
+  // a Spotify playlist over it herself.
   var sleepyOverlay = document.getElementById('sleepytimeOverlay');
-  var sleepyFrame = document.getElementById('sleepytimeFrame');
   var sleepyStars = document.getElementById('sleepyStars');
   var sleepyStarsBuilt = false;
   function buildSleepyStars() {
@@ -7960,28 +7917,9 @@ window.__games["scramble"] = function (document, window) {
       sleepyStars.appendChild(s);
     }
   }
-  function sleepySrc() {
-    if (SLEEPYTIME_PLAYLIST_ID) {
-      return 'https://www.youtube.com/embed/videoseries?list=' + SLEEPYTIME_PLAYLIST_ID + '&autoplay=1&rel=0';
-    }
-    var first = SLEEPYTIME_VIDEOS[0];
-    var rest = SLEEPYTIME_VIDEOS.slice(1).join(',');
-    return 'https://www.youtube.com/embed/' + first + '?playlist=' + rest + '&autoplay=1&rel=0';
-  }
   function openSleepytime() {
-    if (!sleepyOverlay || !sleepyFrame) return;
+    if (!sleepyOverlay) return;
     buildSleepyStars();
-    sleepyFrame.src = sleepySrc();
-    var link = document.getElementById('sleepytimePlaylistLink');
-    if (link) {
-      if (SLEEPYTIME_PLAYLIST_ID) {
-        link.style.display = 'block';
-        var a = link.querySelector('a');
-        if (a) a.href = 'https://youtube.com/playlist?list=' + SLEEPYTIME_PLAYLIST_ID;
-      } else {
-        link.style.display = 'none';
-      }
-    }
     sleepyOverlay.style.display = 'block';
     sleepyOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -7991,7 +7929,6 @@ window.__games["scramble"] = function (document, window) {
     sleepyOverlay.style.display = 'none';
     sleepyOverlay.classList.remove('open');
     document.body.style.overflow = '';
-    if (sleepyFrame) sleepyFrame.src = '';
   }
   var bedHotspot = document.getElementById('bedHotspot');
   if (bedHotspot) bedHotspot.addEventListener('click', openSleepytime);
