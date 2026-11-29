@@ -141,6 +141,71 @@
     pointer-events: auto;
   }
   .shelf.workshops-open #workshopToggle .hotspot { box-shadow: 0 0 0 3px #FF0175, 0 0 22px 6px rgba(255,1,117,.6); }
+  /* ---- Sleepytime screensaver: tap the bed for ballads under the stars. ---- */
+  #sleepytimeOverlay {
+    position: fixed; inset: 0; z-index: 200; display: none;
+    background: linear-gradient(180deg, #04040f 0%, #0a0e28 45%, #141233 75%, #0b0a24 100%);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    font-family: 'DM Sans', system-ui, sans-serif; color: #e9e6ff;
+  }
+  #sleepytimeOverlay.open { display: block; }
+  .sleepy-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  .sleepy-moon {
+    position: absolute; top: 10%; right: 8%; width: 84px; height: 84px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #fffbe8 0%, #f5ecd0 45%, #e6d9ae 70%, #d8c68f 100%);
+    box-shadow: 0 0 40px 12px rgba(255,244,200,.28), 0 0 120px 40px rgba(255,244,200,.12);
+  }
+  .sleepy-star {
+    position: absolute; border-radius: 50%; background: #fff;
+    animation: sleepyTwinkle 4s ease-in-out infinite;
+  }
+  @keyframes sleepyTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .sleepy-cloud {
+    position: absolute; border-radius: 50%;
+    background: rgba(200, 190, 255, .05);
+    filter: blur(28px);
+    animation: sleepyDrift 70s ease-in-out infinite;
+  }
+  .sleepy-cloud-1 { width: 46vw; height: 16vh; top: 22%; left: -12%; }
+  .sleepy-cloud-2 { width: 38vw; height: 13vh; top: 55%; left: 55%; animation-duration: 95s; animation-direction: reverse; }
+  .sleepy-cloud-3 { width: 30vw; height: 11vh; top: 78%; left: 8%; animation-duration: 80s; }
+  @keyframes sleepyDrift { 0% { transform: translateX(0); } 50% { transform: translateX(9vw); } 100% { transform: translateX(0); } }
+  .sleepy-content {
+    position: relative; z-index: 2;
+    min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 64px 20px 40px; text-align: center;
+  }
+  .sleepy-close {
+    position: fixed; top: 14px; right: 14px; z-index: 3;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid #fff; background: #FF0175; color: #fff;
+    font-size: 22px; line-height: 1; font-weight: 700; cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,.5);
+  }
+  .sleepy-close:hover { transform: scale(1.08); }
+  .sleepy-title {
+    font-weight: 300; letter-spacing: .35em; text-indent: .35em;
+    font-size: clamp(30px, 6vw, 54px); color: #f2efff; margin: 0 0 8px;
+    text-shadow: 0 0 24px rgba(180, 170, 255, .45);
+  }
+  .sleepy-sub { font-size: clamp(14px, 2vw, 18px); color: #b9b3e6; margin: 0 0 26px; font-weight: 400; }
+  .sleepy-player {
+    position: relative; width: 100%; max-width: 860px; aspect-ratio: 16 / 9;
+    border-radius: 14px; overflow: hidden; background: #000;
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 0 60px rgba(120, 110, 255, .18);
+  }
+  .sleepy-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .sleepy-tracklist {
+    margin: 22px 0 0; padding: 0; list-style: none;
+    font-size: 13px; line-height: 1.9; color: #8f88c4;
+  }
+  .sleepy-tracklist b { color: #c9c3f2; font-weight: 600; }
+  .sleepy-note { margin: 16px 0 0; font-size: 12px; color: #6f689e; }
+  .sleepy-note a { color: #FF0175; }
+  @media (max-width: 640px) {
+    .sleepy-moon { width: 56px; height: 56px; top: 9%; right: 7%; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,6 +248,8 @@
   <div class="hotzone" style="left:84%;top:60%;width:11%;height:14%;--zw:11"><button type="button" class="hotspot" aria-label="Build a Battle Vest" data-modal="battlevest"><span class="pill">Build a Battle Vest</span></button></div>
   <!-- Nightstand: record player (Afterparty Anthems playlist) -->
   <div class="hotzone" style="left:51%;top:43%;width:12%;height:12%;--zw:12"><button type="button" class="hotspot" aria-label="Afterparty Anthems" data-modal="anthems"><span class="pill">Afterparty Anthems</span></button></div>
+  <!-- Bed: sleepytime screensaver (ballad playlist) -->
+  <div class="hotzone" id="bedHotspot" style="left:24%;top:60%;width:14%;height:12%;--zw:14"><button type="button" class="hotspot" aria-label="Sleepytime Ballads" data-sleepytime="1"><span class="pill">Sleepytime</span></button></div>
   <!-- Floor: stack of music books (Songwriting Workshops) -->
   <div class="hotzone" id="workshopToggle" style="left:21%;top:85%;width:14%;height:18%;--zw:14"><button type="button" class="hotspot" aria-label="Songwriting Workshops" aria-expanded="false"><span class="pill">Songwriting Workshops</span></button></div>
   <!-- Songwriting Workshops: tap the books to explode out 6 workshop dots. -->
@@ -200,6 +267,35 @@
   <div class="modal-box">
     <button type="button" class="modal-close" data-close="1" aria-label="Close">&#10005;</button>
     <div id="gameMount"></div>
+  </div>
+</div>
+
+<!-- Sleepytime screensaver: tap the bed for ballads under the stars. -->
+<div id="sleepytimeOverlay" role="dialog" aria-modal="true" aria-label="Sleepytime Ballads" style="display:none">
+  <div class="sleepy-sky" aria-hidden="true">
+    <div class="sleepy-moon"></div>
+    <div class="sleepy-stars" id="sleepyStars"></div>
+    <div class="sleepy-cloud sleepy-cloud-1"></div>
+    <div class="sleepy-cloud sleepy-cloud-2"></div>
+    <div class="sleepy-cloud sleepy-cloud-3"></div>
+  </div>
+  <div class="sleepy-content">
+    <button type="button" class="sleepy-close" id="sleepytimeClose" aria-label="Close sleepytime">&#10005;</button>
+    <h2 class="sleepy-title">Sleepytime</h2>
+    <p class="sleepy-sub">Ballads for winding down &mdash; goodnight.</p>
+    <div class="sleepy-player"><iframe id="sleepytimeFrame" title="Sleepytime Ballads playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <ul class="sleepy-tracklist">
+      <li><b>Lord Huron</b> &mdash; The Night We Met</li>
+      <li><b>Bon Iver</b> &mdash; Skinny Love</li>
+      <li><b>Fleetwood Mac</b> &mdash; Landslide</li>
+      <li><b>Tracy Chapman</b> &mdash; Fast Car</li>
+      <li><b>Jeff Buckley</b> &mdash; Hallelujah</li>
+      <li><b>Kodaline</b> &mdash; All I Want</li>
+      <li><b>Adele</b> &mdash; Someone Like You</li>
+      <li><b>Coldplay</b> &mdash; Fix You</li>
+      <li><b>Nessa Barrett</b> &mdash; die first</li>
+    </ul>
+    <p class="sleepy-note" id="sleepytimePlaylistLink" style="display:none"><a href="#" target="_blank" rel="noopener">Open the Sleepytime Ballads playlist on YouTube</a></p>
   </div>
 </div>
 
@@ -7826,8 +7922,84 @@ window.__games["scramble"] = function (document, window) {
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
+  // Sleepytime screensaver: tap the bed for ballads under the stars.
+  // HOW TO ADD THE REAL PLAYLIST: create an Unlisted YouTube playlist called
+  // "Sleepytime Ballads" on the @fretandink channel, add the 9 songs below,
+  // then paste its ID into SLEEPYTIME_PLAYLIST_ID. The player will switch
+  // from the video list to the playlist automatically, and the "Open the
+  // playlist on YouTube" link will appear.
+  var SLEEPYTIME_PLAYLIST_ID = '';
+  var SLEEPYTIME_VIDEOS = [
+    'wGF7PswOENQ', // Lord Huron — The Night We Met
+    'Dz5s5C6sAt0', // Bon Iver — Skinny Love
+    'WM7-PYtXtJM', // Fleetwood Mac — Landslide
+    'AIOAlaACuv4', // Tracy Chapman — Fast Car
+    'y8AWFf7EAc4', // Jeff Buckley — Hallelujah
+    'mtf7hC17IBM', // Kodaline — All I Want
+    'hLQl3WQQoQ0', // Adele — Someone Like You
+    'k4V3Mo61fJM', // Coldplay — Fix You
+    'Bgm2naUtoJo'  // Nessa Barrett — die first
+  ];
+  var sleepyOverlay = document.getElementById('sleepytimeOverlay');
+  var sleepyFrame = document.getElementById('sleepytimeFrame');
+  var sleepyStars = document.getElementById('sleepyStars');
+  var sleepyStarsBuilt = false;
+  function buildSleepyStars() {
+    if (sleepyStarsBuilt || !sleepyStars) return;
+    sleepyStarsBuilt = true;
+    for (var i = 0; i < 80; i++) {
+      var s = document.createElement('span');
+      s.className = 'sleepy-star';
+      var size = (Math.random() < 0.85) ? (1 + Math.random() * 2) : (3 + Math.random() * 2);
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = (Math.random() * 100).toFixed(2) + '%';
+      s.style.top = (Math.random() * 100).toFixed(2) + '%';
+      s.style.animationDuration = (3 + Math.random() * 4).toFixed(2) + 's';
+      s.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+      sleepyStars.appendChild(s);
+    }
+  }
+  function sleepySrc() {
+    if (SLEEPYTIME_PLAYLIST_ID) {
+      return 'https://www.youtube.com/embed/videoseries?list=' + SLEEPYTIME_PLAYLIST_ID + '&autoplay=1&rel=0';
+    }
+    var first = SLEEPYTIME_VIDEOS[0];
+    var rest = SLEEPYTIME_VIDEOS.slice(1).join(',');
+    return 'https://www.youtube.com/embed/' + first + '?playlist=' + rest + '&autoplay=1&rel=0';
+  }
+  function openSleepytime() {
+    if (!sleepyOverlay || !sleepyFrame) return;
+    buildSleepyStars();
+    sleepyFrame.src = sleepySrc();
+    var link = document.getElementById('sleepytimePlaylistLink');
+    if (link) {
+      if (SLEEPYTIME_PLAYLIST_ID) {
+        link.style.display = 'block';
+        var a = link.querySelector('a');
+        if (a) a.href = 'https://youtube.com/playlist?list=' + SLEEPYTIME_PLAYLIST_ID;
+      } else {
+        link.style.display = 'none';
+      }
+    }
+    sleepyOverlay.style.display = 'block';
+    sleepyOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSleepytime() {
+    if (!sleepyOverlay) return;
+    sleepyOverlay.style.display = 'none';
+    sleepyOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (sleepyFrame) sleepyFrame.src = '';
+  }
+  var bedHotspot = document.getElementById('bedHotspot');
+  if (bedHotspot) bedHotspot.addEventListener('click', openSleepytime);
+  var sleepyClose = document.getElementById('sleepytimeClose');
+  if (sleepyClose) sleepyClose.addEventListener('click', closeSleepytime);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeGame();
+    if (e.key === 'Escape' && sleepyOverlay && sleepyOverlay.classList.contains('open')) closeSleepytime();
   });
 })();
 </script>
